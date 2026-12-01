@@ -406,8 +406,9 @@ function doUpdateFullMemory(msg){
   if (borgMUID === msg.ownMUID){
     action = `
       <div id="fmemActionSpot" align="right" style="padding: 0.5em;">
-      <input type="button" value=" Delete Memory " id="deleteMemoryBut"
-      onclick="deleteMemoryFile('${msg.ownMUID}','${msg.hash}');">
+      <input type="button" value=" History " id="backBut" onclick="showFileHistory()">
+      <!--input type="button" value=" Delete Memory " id="deleteMemoryBut"
+      onclick="deleteMemoryFile('${msg.ownMUID}','${msg.hash}');"-->
      </div>`;
   }
   if (!memoryData.title) memoryData.title = `${memoryData.memType} ${memoryData.fileName} version - ${memoryData.version}`;

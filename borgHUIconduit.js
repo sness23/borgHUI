@@ -1994,6 +1994,8 @@ class bitMonkyWallet{
      const ins = await this.net.PTree._postJSON('ftreeFileMgrCell', {
        msg: { req: 'getFileLineageByFuid', fuid: fverFUID }
      });
+     console.log(`doRestoreFileVersion():: ins`,ins);
+
      const rec = ins?.json?.version;
      if (!rec){
        res.end(JSON.stringify({result:false, action:j.req, msg:'version record not found'}));
@@ -2002,11 +2004,14 @@ class bitMonkyWallet{
      // Ensure we have the bytes locally, then run through the same update
      // pipeline as a normal edit.
      const target = `downloads/${rec.fverCheckSum}.tmp`;
-     const got = await this.ensureLocalCopy(rec.fverCheckSum, target);
+     const got = await this.net.ensureLocalCopy(rec.fverCheckSum, target);
+
      if (!got){
        res.end(JSON.stringify({result:false, action:j.req, msg:'could not fetch version bytes'}));
        return;
      }
+     console.log(`doRestoreFileVersion():: got`,got);
+
      // Compose a synthetic update url and hand it back to the browser, which
      // will upload these bytes through storeRepoFileOnTree exactly as if the
      // user had just edited the file. That keeps a single write path.
@@ -3177,11 +3182,13 @@ class bitMonkyWallet{
      }
    }
    handleCallBack(j,wres){
+/*
       if(j.action == 'cbkSignToken'){
         j.orig.parms.tokenSig = this.signMsg(j.token);
         console.log('callback is now:',j.orig);
         this.sendPostRequest(j.orig,wres);
       }          
+*/
    }
    async doRSVExecuteCmd(j,res){
      let service = await this.net.portal.selectPortal(svcName);
@@ -3225,11 +3232,8 @@ class bitMonkyWallet{
 
 
        if (service === null){
-         service = {
-           endPoint : '/whzon/gold/netWalletAPI.php',
-           host     : 'web.bitmonky.com',
-           port     : ''
-         }
+         console.log(`sendPostRequest():: service not found`)
+         return;
        }
        console.log('sendPostRequest():: sending msg :',msg,service);
        const https = require('https');
