@@ -9,7 +9,7 @@ This will connect you to the existing BorgIOS network. You will need nodeJS nunn
 
 This node.js application runs on your machine allowing you to access BorgIOS using any standard web browser.
 
-To use just run node borgHUIconduit.js  and then open your browser to http://localhost
+To use just run node borgHUIconduit.js  and then open your browser to http://localhost:8080 (set BORGHUI_PORT to use a different port)
 
 
 Disclaimer: This project is experimental and under active development. BorgHUI Conduit may contain bugs, incomplete features, or breaking changes. It is not intended for production use, and no guarantees are made regarding reliability, data integrity, or security.

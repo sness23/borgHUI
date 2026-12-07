@@ -478,9 +478,9 @@ async _getMissingUserProfiles(users, chats) {
     this.channelState = msg;
    }
    _buildIcon(u){
-      let url = 'http://localhost/'
+      let url = '/'
       if (u.msubIconFUID) {
-        return `${url}file=${u.msubIconFUID}`;
+        return `${url}netREQ/file=${u.msubIconFUID}`;
       }
       return `${url}netREQ/msg=%7B"req":"getFileFromRepo","url":"/whzon/bitMiner/getFileFromRepo.php?wzID=DESKTOP&fname=${u.msubIconFName}` +
              `&rname=${u.msubIconRName}&path=${u.msubIconPath}&ownerMUID=${u.msubMUID}&folderID=${u.msubIconFolder}&encrypt=0","checkSum":"${u.msubIconFCSum}` +

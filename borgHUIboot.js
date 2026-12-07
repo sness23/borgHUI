@@ -333,7 +333,7 @@ function doUpdateMemQry(msg){
     if (memoryData.ftype && memoryData.ftype.startsWith('image/')) {
       listingHTML += `
         <div style="float: left; max-height: 7em; margin-right: 1.5em;">
-          <img src="http://localhost/netREQ/file=${memoryData.memoryID}" 
+          <img src="/netREQ/file=${memoryData.memoryID}" 
                alt="${memoryData.title || 'Memory image'}" 
                style="max-height: 7em; object-fit: contain;">
         </div>
@@ -382,7 +382,7 @@ function doUpdateFullMemory(msg){
   if (memoryData.ftype && memoryData.ftype.startsWith('image/')) {
       media = `
         <div style="display: flex; align-items: center; justify-content: center;">
-        <img src="http://localhost/netREQ/file=${memoryData.memoryID}"
+        <img src="/netREQ/file=${memoryData.memoryID}"
                alt="${memoryData.title || 'Memory image'}"
                style="width:calc(100% - .5em);margin:1em 0em 1.5em 0em;">
         </div>
@@ -394,7 +394,7 @@ function doUpdateFullMemory(msg){
      media = `
         <div style="display: flex; align-items: center; justify-content: center;margin:1em 0em 1.5em 0em;">
         <video id='videoFSpot' style='text-align: center;width:100%;height:45em;' controls>
-        <source src="http://localhost/netREQ/file=${memoryData.memoryID}" type="video/mp4"
+        <source src="/netREQ/file=${memoryData.memoryID}" type="video/mp4"
           alt="${memoryData.title || 'Memory video'}"
           style="width:calc(100% - .5em);margin:1em 0em 1.5em 0em;">
         </video>
@@ -1781,7 +1781,7 @@ function sendRequest(msg,extendedTime=50){
     console.log(msg);
     var xml  = new XMLHttpRequest();
 
-    var url = `http://localhost:${NET_PORT}/netREQ/msg=${msg}`;
+    var url = `/netREQ/msg=${msg}`;
     xml.timeout   = extendedTime*1000;
     xml.ontimeout = function (){
       alert('Network Timeout Try Again Later');
@@ -1839,7 +1839,7 @@ function sendRequestAsync(msg, extendedTime = 50){
     }
 
     const body = JSON.stringify(msg);
-    const url  = `http://localhost:${NET_PORT}/netREQ/msg=${body}`;
+    const url  = `/netREQ/msg=${body}`;
     const xml  = new XMLHttpRequest();
 
     xml.timeout = extendedTime * 1000;

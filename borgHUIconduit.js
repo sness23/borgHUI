@@ -23,7 +23,7 @@ const crypto  = require('crypto');
 const mime    = require('mime-types');
 const sodium  = require('libsodium-wrappers');
 const ALGO    = "aes-256-cbc"
-const port    = 80;
+const port    = Number(process.env.BORGHUI_PORT) || 8080;
 const wfile   = 'keys/myBMGPWallet.key';
 const wconfTPL = 'keys/wallet.conf';
 let   wconf    = null;
@@ -1543,7 +1543,7 @@ async getFileFromRepo(req, msg, res) {
         `var MODE        = "PC";        // or "Mobile"\n` +
         `var ROOT_DOMAIN = "localhost";\n` +
         `var SERVICE_HOST = "localhost";\n` +
-        `var NET_PORT     = "" //80;\n` +
+        `var NET_PORT     = "${port}";\n` +
         `var PIN          = "TEST_PIN_2x49fg16";\n` +
         `var borgLounge   = "${this.borgMasterID}";\n` +
         `\n` + jsCode; 
@@ -2290,7 +2290,7 @@ class bitMonkyWallet{
       };
 
       // Encode it for the netREQ/msg= format
-      const iconURL = `http://localhost/netREQ/msg=${JSON.stringify(fileReq)}`;
+      const iconURL = `/netREQ/msg=${JSON.stringify(fileReq)}`;
 
       html += `
         <a href="javascript:getSendShellsToMbr('${rec.msubMUID}','${rec.msubBorgNic}','${encodeURIComponent(iconURL)}');">
